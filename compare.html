@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SeoulSkin — 옵션 비교</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+    iframe.on { opacity: 1; visibility: visible; }
+    nav { position: fixed; z-index: 2; right: 20px; bottom: 20px; display: flex; gap: 4px; padding: 5px; border-radius: 40px; background: rgba(20,20,20,.82); backdrop-filter: blur(10px); box-shadow: 0 8px 28px rgba(0,0,0,.25); font: 500 13px/1 -apple-system, sans-serif; }
+    button { padding: 11px 16px; border: 0; border-radius: 30px; background: none; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; transition: background-color .25s, color .25s; }
+    button[aria-pressed="true"] { background: #fff; color: #141414; }
+    @media (max-width: 600px) { nav { left: 50%; right: auto; translate: -50% 0; bottom: 12px; } button { padding: 10px 14px; } button span { display: none; } }
+    @media (prefers-reduced-motion: reduce) { iframe { transition: none; } }
+  </style>
+</head>
+<body>
+  <iframe src="index.html" title="옵션 1"></iframe>
+  <iframe src="option2.html" title="옵션 2"></iframe>
+  <iframe src="option3.html" title="옵션 3"></iframe>
+  <nav aria-label="옵션 전환">
+    <button type="button">옵션 1<span> · 핑크</span></button>
+    <button type="button">옵션 2<span> · 와인</span></button>
+    <button type="button">옵션 3<span> · 네이비</span></button>
+  </nav>
+  <script>
+    const frames = [...document.querySelectorAll('iframe')];
+    const buttons = [...document.querySelectorAll('button')];
+    function show(i) {
+      frames.forEach((f, n) => f.classList.toggle('on', n === i));
+      buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+      history.replaceState(null, '', '#' + (i + 1));
+    }
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    const keys = e => { if (!e.target.matches('input') && '123'.includes(e.key) && !e.metaKey && !e.ctrlKey) show(e.key - 1); };
+    addEventListener('keydown', keys);
+    // 페이지 안을 클릭한 뒤에도 숫자 키가 동작하도록 (서버에서 열 때)
+    frames.forEach(f => f.addEventListener('load', () => { try { f.contentWindow.addEventListener('keydown', keys); } catch (e) {} }));
+    show(Math.min(2, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1)));
+  </script>
+</body>
+</html>
