@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<path id="Vector" d="M19.5 5.25H28.5C29.3284 5.25 30 5.92157 30 6.75V9.75C30 10.5784 29.3284 11.25 28.5 11.25H19.5C18.6716 11.25 18 10.5784 18 9.75V6.75C18 5.92157 18.6716 5.25 19.5 5.25Z" stroke-width="2" stroke="#E5484D"/>
+<path id="Vector_2" d="M20.25 11.25V15M27.75 11.25V15" stroke-width="2" stroke-linecap="round" stroke="#E5484D"/>
+<path id="Vector_3" d="M18 15H30C32.0711 15 33.75 16.6789 33.75 18.75V39C33.75 41.0711 32.0711 42.75 30 42.75H18C15.9289 42.75 14.25 41.0711 14.25 39V18.75C14.25 16.6789 15.9289 15 18 15Z" stroke-width="2" stroke="#E5484D"/>
+<path id="Vector_4" d="M18.75 28.5L22.5 32.25L29.25 24.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#E5484D"/>
+</g>
+</svg>
