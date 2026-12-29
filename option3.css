@@ -310,3 +310,21 @@ footer { background: #0f1729; }
   .hero .quote blockquote { font-size: clamp(16px, 1.35vw, 20px); text-align: left; margin: 0; }
   .hero .quote cite { display: block; text-align: left; font-size: 14px; }
 }
+
+/* 상단: 단색 면 대신 사진이 비치는 네이비 그라디언트 */
+@media (min-width: 1101px) {
+  .hero-shots { top: 190px; -webkit-mask-image: linear-gradient(transparent 0, rgba(0,0,0,.16) 90px, rgba(0,0,0,.42) 200px, rgba(0,0,0,.78) 290px, #000 390px); mask-image: linear-gradient(transparent 0, rgba(0,0,0,.16) 90px, rgba(0,0,0,.42) 200px, rgba(0,0,0,.78) 290px, #000 390px); }
+  .hero { background: linear-gradient(#222d47 0, #36425c 55%); }
+  .lead { color: rgba(236,235,231,.82); }
+}
+
+/* 시험: 사진은 위, 타이틀과 네이비 그라디언트는 아래 */
+@media (min-width: 1101px) {
+  .hero { height: clamp(720px, 100vh, 1040px); background: #222d47; }
+  .hero-shots { top: 0; -webkit-mask-image: none; mask-image: none; }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(20,29,50,.42) 0, rgba(20,29,50,0) 16%, rgba(20,29,50,0) 46%, rgba(26,36,60,.34) 58%, rgba(26,36,60,.72) 70%, rgba(30,41,67,.92) 83%, #222d47 100%); }
+  .hero .hero-img { object-position: 50% 0; }
+  .hero .hero-img.s-treat { object-position: 50% 0; height: 118%; transform: translateY(-15.5%); }
+  .hero .hero-text { top: auto; bottom: 56px; }
+  .hero .quote { top: 27%; }
+}
