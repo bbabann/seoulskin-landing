@@ -13,7 +13,12 @@
   <nav class="top"><a class="logo" href="#">SeoulSkin</a></nav>
 
   <header class="hero">
-    <img class="hero-img" src="assets/img/hero-navy.webp" alt="A SeoulSkin nurse in consultation with a client">
+    <div class="hero-shots">
+      <img class="hero-img on s-consult" src="assets/img/hero/navy-consult.webp" alt="A SeoulSkin nurse in consultation with a client">
+      <img class="hero-img s-treat" src="assets/img/hero/navy-treat.webp" alt="A SeoulSkin nurse treating a relaxed client">
+      <img class="hero-img s-mirror" src="assets/img/hero/navy-mirror.webp" alt="A client checking her skin in a mirror with her nurse">
+      <img class="hero-img s-welcome" src="assets/img/hero/navy-welcome.webp" alt="A SeoulSkin nurse welcoming a client with a glass of water">
+    </div>
     <div class="hero-text">
       <ul class="proof"><li><img src="assets/icons/left-branch-white.svg" width="18.89" height="35.448" alt=""><span>Featured in Forbes</span><img class="mirror" src="assets/icons/right-branch-white.svg" width="18.89" height="35.448" alt=""></li><li><img src="assets/icons/left-branch-white.svg" width="18.89" height="35.448" alt=""><span>★★★★★ 5.0 Google Reviews (620)</span><img class="mirror" src="assets/icons/right-branch-white.svg" width="18.89" height="35.448" alt=""></li></ul>
       <h1>Listened to, <br>not sold to.</h1>
@@ -191,5 +196,19 @@
       cta.style.setProperty('--by', ((e.clientY - r.top) / r.height - .5) * -10 + 'px');
     });
   </script>
+<script>
+  // 히어로 사진 교차 (후기는 상담 사진에서만)
+  (() => {
+    const shots = document.querySelectorAll('.hero-img'), quote = document.querySelector('.hero .quote');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+      shots[i].classList.remove('on');
+      i = (i + 1) % shots.length;
+      shots[i].classList.add('on');
+      quote.classList.toggle('off', i !== 0);
+    }, 5500);
+  })();
+</script>
 </body>
 </html>

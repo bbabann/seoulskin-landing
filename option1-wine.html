@@ -16,6 +16,16 @@
   .card-featured .price-list, .card-featured .price-list * { color: #fff; }
   .card-featured .price-list li { border-top-color: rgba(255,255,255,.1); }
 </style>
+<style>
+  /* 모바일: 두 사람이 나오는 사진도 얼굴이 남도록 */
+  @media (max-width: 760px) {
+    .slider { height: 420px; }
+    .hs-track .slide .slide-photo[src*="consult"] { object-position: 30% 40%; }
+    .hs-track .slide .slide-photo[src*="treat"] { object-position: 56% 40%; }
+    .hs-track .slide .slide-photo[src*="mirror"] { object-position: 62% 40%; }
+    .hs-track .slide .slide-photo[src*="welcome"] { object-position: 52% 40%; }
+  }
+</style>
 </head>
 <body>
 
@@ -40,27 +50,22 @@
 
     <div class="slider" aria-roledescription="carousel" aria-label="Client consultations">
       <div class="hs-track">
-        <figure class="slide hs-main is-active" style="--pos:0" data-pos="0">
-          <img class="slide-photo" src="assets/img/hero-main.png" alt="A SeoulSkin nurse in consultation with a client">
-        <img class="slide-shade" src="assets/icons/hero-shade.svg" width="1090.2" height="783.2" alt="">
+        <figure class="slide is-active" style="--pos:0" data-pos="0">
+          <img class="slide-photo" src="assets/img/hero/wine-consult.webp" alt="A SeoulSkin nurse in consultation with a client">
+          <img class="slide-shade" src="assets/icons/hero-shade.svg" width="1090.2" height="783.2" alt="">
         <figcaption>
           <blockquote>They really knew what they were talking about and asked all the right questions.</blockquote>
           <cite>Emily R.</cite>
         </figcaption>
         </figure>
         <figure class="slide" style="--pos:1" data-pos="1" aria-hidden="true">
-          <img class="slide-photo" src="assets/img/hero-side.png" alt="A SeoulSkin consultation">
+          <img class="slide-photo" src="assets/img/hero/wine-treat.webp" alt="A SeoulSkin nurse treating a relaxed client">
         </figure>
-        <figure class="slide hs-main" style="--pos:2" data-pos="2" data-far aria-hidden="true">
-          <img class="slide-photo" src="assets/img/hero-main.png" alt="A SeoulSkin nurse in consultation with a client">
-        <img class="slide-shade" src="assets/icons/hero-shade.svg" width="1090.2" height="783.2" alt="">
-        <figcaption>
-          <blockquote>They really knew what they were talking about and asked all the right questions.</blockquote>
-          <cite>Emily R.</cite>
-        </figcaption>
+        <figure class="slide" style="--pos:2" data-pos="2" data-far aria-hidden="true">
+          <img class="slide-photo" src="assets/img/hero/wine-mirror.webp" alt="A client checking her skin in a mirror with her nurse">
         </figure>
         <figure class="slide" style="--pos:-1" data-pos="-1" aria-hidden="true">
-          <img class="slide-photo" src="assets/img/hero-side.png" alt="A SeoulSkin consultation">
+          <img class="slide-photo" src="assets/img/hero/wine-welcome.webp" alt="A SeoulSkin nurse welcoming a client with a glass of water">
         </figure>
       </div>
     </div>

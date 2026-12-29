@@ -285,3 +285,28 @@ footer { background: #0f1729; }
 
 /* 마지막 섹션 제목은 히어로와 같은 타이틀 폰트 */
 .cta h2 { font-family: var(--hero-font); font-weight: 400; font-synthesis-weight: none; letter-spacing: 0; font-size: clamp(32px, 4.4vw, 68px); }
+
+/* ===== 히어로: 네이비 사진 4장. 글은 위, 사진은 아래에서 배경에 녹아듦 ===== */
+.hero { height: clamp(960px, 76vw, 1120px); max-height: none; background: #36425c; }
+.hero-shots { position: absolute; left: 0; right: 0; bottom: 0; top: 440px; -webkit-mask-image: linear-gradient(transparent, #000 90px); mask-image: linear-gradient(transparent, #000 90px); }
+.hero .hero-img { object-position: 50% 12%; animation: none; opacity: 0; transition: opacity 1.4s ease; }
+.hero .hero-img.on { opacity: 1; }
+.hero .hero-img.s-treat { object-position: 50% 30%; }
+.hero .hero-text { top: 120px; }
+.hero .quote { bottom: 40px; text-shadow: 0 1px 12px rgba(10,16,30,.7); transition: opacity .8s; }
+.hero .quote.off { opacity: 0; }
+@media (max-width: 1100px) {
+  .hero { height: auto; }
+  .hero-shots { position: relative; top: auto; height: 420px; -webkit-mask-image: none; mask-image: none; }
+  .hero .hero-img { position: absolute; inset: 0; height: 100%; min-height: 0; object-position: 30% 30%; }
+  .hero .hero-img.s-treat { object-position: 56% 40%; }
+  .hero .hero-img.s-mirror { object-position: 62% 30%; }
+  .hero .hero-img.s-welcome { object-position: 52% 30%; }
+  .hero .hero-text { top: auto; }
+  .hero .quote, .hero .quote.off { position: static; opacity: 1; text-shadow: none; }
+}
+@media (min-width: 1101px) {
+  .hero .quote { left: 60%; right: auto; bottom: auto; top: 640px; width: 18%; min-width: 210px; padding: 0; }
+  .hero .quote blockquote { font-size: clamp(16px, 1.35vw, 20px); text-align: left; margin: 0; }
+  .hero .quote cite { display: block; text-align: left; font-size: 14px; }
+}
