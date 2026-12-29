@@ -1,0 +1,119 @@
+@font-face { font-family: "SS Gambarino"; src: url("assets/fonts/Gambarino-Regular.otf"); }
+@font-face { font-family: "SS TimelessSans"; src: url("assets/fonts/TimelessSansVF.ttf"); font-weight: 300 800; }
+@font-face { font-family: "SS TimelessSerif"; src: url("assets/fonts/TimelessSerifVF.ttf"); font-weight: 200 700; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font: 400 17px/1.75 "SS TimelessSans", "Apple SD Gothic Neo", sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+a { color: inherit; }
+h1, h2, h3 { font-family: "SS Gambarino", "Apple SD Gothic Neo", serif; font-weight: 400; line-height: 1.2; text-wrap: balance; }
+[data-sr] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px max(20px, (100% - 1104px) / 2); }
+.top nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.top a { text-decoration: none; }
+.logo { white-space: nowrap; }
+.btn { display: inline-block; padding: 11px 24px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.to-ko { display: inline-block; font-size: 15px; text-underline-offset: 5px; }
+
+article { width: min(680px, 100% - 40px); margin: 0 auto; padding: 72px 0; scroll-margin-top: 24px; }
+article > p, article > div { margin-top: 20px; }
+article > h2 { font-size: 34px; margin-bottom: 32px; }
+article > p:last-of-type { margin-top: 36px; font: italic 300 21px/1.5 "SS TimelessSerif", serif; }
+article[lang="ko"] > p:last-of-type { font-style: normal; font-family: "Apple SD Gothic Neo", sans-serif; font-size: 18px; }
+
+.prices { margin: 40px 0; }
+article > div.prices { margin-top: 40px; }
+table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+th, td { padding: 16px 12px; vertical-align: baseline; }
+thead th { font-size: 13px; font-weight: 500; }
+th:first-child { text-align: left; }
+tbody th { font-weight: 500; }
+td { font: 400 22px/1.3 "SS Gambarino", "Apple SD Gothic Neo", serif; }
+td:first-of-type { opacity: .55; }
+.prices p { margin-top: 12px; font-size: 13px; opacity: .65; }
+
+details summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; list-style: none; cursor: pointer; }
+details summary::-webkit-details-marker { display: none; }
+summary span[aria-hidden] { flex: 0 0 auto; font: 300 24px/1 "SS TimelessSans", sans-serif; transition: transform .3s; }
+details[open] > summary > span[aria-hidden] { transform: rotate(45deg); }
+article > details { margin-top: 64px; }
+article > details > summary { padding: 0 0 20px; }
+article > details > summary h3 { font-size: 30px; }
+article > details details summary { padding: 20px 0; font-size: 17px; font-weight: 500; line-height: 1.5; }
+article > details details p { padding: 0 40px 24px 0; font-size: 16px; }
+
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: flex-end; gap: 24px; padding: 48px max(20px, (100% - 1104px) / 2) 96px; font-size: 14px; line-height: 1.7; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* ===== 옵션 1: 핑크 · 부드러운 카드 ===== */
+.o1 { color: #212121; background: #fff; }
+.o1 .logo { font-weight: 700; font-size: 20px; color: #ff4359; }
+.o1 .btn { background: #000; color: #fff; border-radius: 42px; }
+.o1 .title { background: rgba(255,67,89,.07); text-align: center; padding: 88px 20px 80px; }
+.o1 .kicker { color: #ff4359; font-size: 15px; }
+.o1 h1 { font-size: clamp(40px, 6vw, 68px); margin: 12px 0 24px; }
+.o1 .prices { background: #faf8f3; border-radius: 24px; padding: 16px 24px 24px; }
+.o1 th, .o1 td { border-bottom: 1px solid rgba(33,33,33,.1); }
+.o1 td:last-child { color: #ff4359; }
+.o1 article > details details { border-top: 1px solid rgba(33,33,33,.1); }
+.o1 article + article { border-top: 1px solid rgba(33,33,33,.1); }
+.o1 footer { background: #000; color: rgba(255,255,255,.7); }
+
+/* ===== 옵션 2: 와인 · 에디토리얼 ===== */
+.o2 { color: #3b2229; background: #FAF6EE; }
+.o2 h1, .o2 h2, .o2 h3, .o2 .logo { color: #57303B; }
+.o2 .top { border-bottom: 1px solid rgba(87,48,59,.22); }
+.o2 .logo { font: 30px/1 "SS Gambarino", serif; }
+.o2 .btn { background: #57303B; color: #FAF6EE; border-radius: 2px; text-transform: uppercase; letter-spacing: .1em; font-size: 12px; }
+.o2 .title { width: min(1104px, 100% - 40px); margin: 0 auto; padding: 96px 0 40px; border-bottom: 1px solid rgba(87,48,59,.22); }
+.o2 .title > div { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 32px; }
+.o2 .kicker { grid-column: 1 / -1; font-size: 14px; }
+.o2 h1 { font-size: clamp(46px, 8vw, 108px); line-height: 1.02; margin-top: 16px; }
+.o2 .to-ko { margin-bottom: 14px; }
+.o2 article { width: min(1104px, 100% - 40px); padding-left: calc(min(1104px, 100vw - 40px) - 680px); }
+.o2 article + article { border-top: 1px solid rgba(87,48,59,.22); }
+.o2 thead th { border-top: 1px solid #57303B; border-bottom: 1px solid #57303B; }
+.o2 tbody th, .o2 tbody td { border-bottom: 1px solid rgba(87,48,59,.22); }
+.o2 th:first-child { padding-left: 0; }
+.o2 th:last-child, .o2 td:last-child { padding-right: 0; color: #57303B; }
+.o2 article > details > summary { border-bottom: 1px solid #57303B; }
+.o2 article > details details { border-bottom: 1px solid rgba(87,48,59,.22); }
+.o2 footer { background: #57303B; color: #FAF6EE; }
+@media (max-width: 1000px) { .o2 article { width: min(680px, 100% - 40px); padding-left: 0; } }
+
+/* ===== 옵션 3: 네이비 · 차분하고 모던 ===== */
+.o3 { color: #17233D; background: #ECEBE7; }
+.o3 .top { background: #17233D; color: #ECEBE7; }
+.o3 .logo { font: 26px/1 "SS Gambarino", serif; }
+.o3 .btn { background: #fff; color: #17233D; border-radius: 10px; }
+.o3 .title { background: linear-gradient(#17233D, #36425c); color: #ECEBE7; text-align: center; padding: 104px 20px 96px; }
+.o3 .kicker { color: #c9ab86; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; }
+.o3 h1 { font-family: "Aboreto", "SS Gambarino", serif; font-size: clamp(34px, 5vw, 66px); margin: 20px 0 28px; }
+.o3 h2, .o3 h3 { font-family: "SS TimelessSans", "Apple SD Gothic Neo", sans-serif; font-weight: 300; }
+.o3 article + article { border-top: 1px solid rgba(23,35,61,.16); }
+.o3 .prices { background: #17233D; color: #ECEBE7; padding: 16px 24px 24px; }
+.o3 th, .o3 td { border-bottom: 1px solid rgba(236,235,231,.18); }
+.o3 td { font-family: "SS TimelessSans", "Apple SD Gothic Neo", sans-serif; font-weight: 300; }
+.o3 td:last-child { color: #d3b894; }
+.o3 article > p:last-of-type { font: 300 19px/1.5 "SS TimelessSans", "Apple SD Gothic Neo", sans-serif; }
+.o3 article > details details { border-top: 1px solid rgba(23,35,61,.16); }
+.o3 footer { background: #0f1729; color: rgba(236,235,231,.7); }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .top { padding: 14px 16px; }
+  .top nav { gap: 14px; font-size: 13px; }
+  .btn { padding: 9px 14px; }
+  .o2 .title > div { display: block; }
+  article { padding: 48px 0; }
+  .prices { padding-left: 12px; padding-right: 12px; }
+  th, td { padding: 12px 6px; }
+  thead th { font-size: 12px; }
+  tbody th { font-size: 14px; }
+  td { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } summary span[aria-hidden] { transition: none; } }
+.top nav a { white-space: nowrap; }
+@media (max-width: 600px) { .o2 .logo { font-size: 24px; } .o2 .to-ko { margin-top: 20px; } }
+@media (max-width: 600px) { thead th { white-space: nowrap; font-size: 11px; } }

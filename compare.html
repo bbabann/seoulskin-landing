@@ -12,6 +12,7 @@
     nav { position: fixed; z-index: 2; right: 20px; bottom: 20px; display: flex; gap: 4px; padding: 5px; border-radius: 40px; background: rgba(20,20,20,.82); backdrop-filter: blur(10px); box-shadow: 0 8px 28px rgba(0,0,0,.25); font: 500 13px/1 -apple-system, sans-serif; }
     button { padding: 11px 16px; border: 0; border-radius: 30px; background: none; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; transition: background-color .25s, color .25s; }
     button[aria-pressed="true"] { background: #fff; color: #141414; }
+    #page { border: 1px solid rgba(255,255,255,.35); margin-right: 4px; }
     @media (max-width: 600px) { nav { left: 50%; right: auto; translate: -50% 0; bottom: 12px; } button { padding: 10px 14px; } button span { display: none; } }
     @media (prefers-reduced-motion: reduce) { iframe { transition: none; } }
   </style>
@@ -22,6 +23,7 @@
   <iframe src="option3.html" title="옵션 3"></iframe>
   <iframe src="option1-wine.html" title="옵션 1-B 와인"></iframe>
   <nav aria-label="옵션 전환">
+    <button type="button" id="page" aria-label="랜딩과 가격 공지 전환">공지 보기</button>
     <button type="button">옵션 1<span> · 핑크</span></button>
     <button type="button">옵션 2<span> · 와인</span></button>
     <button type="button">옵션 3<span> · 네이비</span></button>
@@ -29,18 +31,32 @@
   </nav>
   <script>
     const frames = [...document.querySelectorAll('iframe')];
-    const buttons = [...document.querySelectorAll('button')];
+    const buttons = [...document.querySelectorAll('nav button:not(#page)')];
+    const pageButton = document.getElementById('page');
+    const sets = { landing: frames.map(f => f.getAttribute('src')), notice: ['notice-option1.html', 'notice-option2.html', 'notice-option3.html', 'notice-option1.html'] };
+    let mode = 'landing', current = 0;
+    function setMode(next) {
+      mode = next;
+      frames.forEach((f, n) => f.setAttribute('src', sets[mode][n]));
+      pageButton.textContent = mode === 'landing' ? '공지 보기' : '랜딩 보기';
+      buttons[3].hidden = mode === 'notice';
+      show(mode === 'notice' && current === 3 ? 0 : current);
+    }
+    pageButton.addEventListener('click', () => setMode(mode === 'landing' ? 'notice' : 'landing'));
     function show(i) {
       frames.forEach((f, n) => f.classList.toggle('on', n === i));
       buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
-      history.replaceState(null, '', '#' + (i + 1));
+      current = i;
+      history.replaceState(null, '', '#' + (i + 1) + (mode === 'notice' ? '-notice' : ''));
     }
     buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
-    const keys = e => { if (!e.target.matches('input') && '1234'.includes(e.key) && !e.metaKey && !e.ctrlKey) show(e.key - 1); };
+    const keys = e => { if (!e.target.matches('input') && (mode === 'notice' ? '123' : '1234').includes(e.key) && !e.metaKey && !e.ctrlKey) show(e.key - 1); };
     addEventListener('keydown', keys);
     // 페이지 안을 클릭한 뒤에도 숫자 키가 동작하도록 (서버에서 열 때)
     frames.forEach(f => f.addEventListener('load', () => { try { f.contentWindow.addEventListener('keydown', keys); } catch (e) {} }));
-    show(Math.min(3, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1)));
+    const start = location.hash.slice(1);
+    current = Math.min(3, Math.max(0, (parseInt(start) || 1) - 1));
+    if (start.endsWith('-notice')) setMode('notice'); else show(current);
   </script>
 </body>
 </html>
