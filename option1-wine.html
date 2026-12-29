@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SeoulSkin — Option 1 (wine hero test)</title>
+  <link rel="stylesheet" href="styles.css">
+<style>
+  /* 테스트: 히어로 배경만 옵션 2의 와인색 */
+  .hero { background: #57303B; padding-bottom: 64px; }
+  .hero .logo, .hero .badge, .hero h1 { color: #FAF6EE; }
+  .hero .hero-sub { color: rgba(250,246,238,.82); opacity: 1; }
+  .hero .btn-black { background: #FAF6EE; color: #57303B; }
+</style>
+</head>
+<body>
+
+  <!-- ===== Header / Hero ===== -->
+  <header class="hero">
+    <a class="logo" href="#">SeoulSkin</a>
+    <div class="badges">
+      <div class="badge">
+        <img src="assets/icons/left-branch-white.svg" width="18.89" height="35.448" alt="">
+        <span>Featured in Forbes</span>
+        <img class="mirror" src="assets/icons/right-branch-white.svg" width="18.89" height="35.448" alt="">
+      </div>
+      <div class="badge">
+        <img src="assets/icons/left-branch-white.svg" width="18.89" height="35.448" alt="">
+        <span>★★★★★ 5.0 Google Reviews (620)</span>
+        <img class="mirror" src="assets/icons/right-branch-white.svg" width="18.89" height="35.448" alt="">
+      </div>
+    </div>
+    <h1>Listened to,<br>not sold to.</h1>
+    <p class="hero-sub">FDA-approved Xeomin treatments, performed by licensed Korean RNs.</p>
+    <a class="btn btn-black" href="#book">Book Now</a>
+
+    <div class="slider" aria-roledescription="carousel" aria-label="Client consultations">
+      <div class="hs-track">
+        <figure class="slide hs-main is-active" style="--pos:0" data-pos="0">
+          <img class="slide-photo" src="assets/img/hero-main.png" alt="A SeoulSkin nurse in consultation with a client">
+        <img class="slide-shade" src="assets/icons/hero-shade.svg" width="1090.2" height="783.2" alt="">
+        <figcaption>
+          <blockquote>They really knew what they were talking about and asked all the right questions.</blockquote>
+          <cite>Emily R.</cite>
+        </figcaption>
+        </figure>
+        <figure class="slide" style="--pos:1" data-pos="1" aria-hidden="true">
+          <img class="slide-photo" src="assets/img/hero-side.png" alt="A SeoulSkin consultation">
+        </figure>
+        <figure class="slide hs-main" style="--pos:2" data-pos="2" data-far aria-hidden="true">
+          <img class="slide-photo" src="assets/img/hero-main.png" alt="A SeoulSkin nurse in consultation with a client">
+        <img class="slide-shade" src="assets/icons/hero-shade.svg" width="1090.2" height="783.2" alt="">
+        <figcaption>
+          <blockquote>They really knew what they were talking about and asked all the right questions.</blockquote>
+          <cite>Emily R.</cite>
+        </figcaption>
+        </figure>
+        <figure class="slide" style="--pos:-1" data-pos="-1" aria-hidden="true">
+          <img class="slide-photo" src="assets/img/hero-side.png" alt="A SeoulSkin consultation">
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Pricing ===== -->
+  <section class="pricing" id="pricing">
+    <h2 class="title">Transparent Pricing.</h2>
+    <p class="pricing-sub">No visit fee when you come to our clinic.<br>The $100 visit fee applies only to in-home visits under $500.</p>
+
+    <div class="cards">
+      <article class="card card-featured">
+        <div>
+          <h3>Xeomin.</h3>
+          <p class="price">$6 <small>/unit</small></p>
+          <p class="desc">FDA-approved wrinkle relaxer.<br>Perfect for forehead, frown, jaw, and trap treatments.</p>
+        </div>
+        <div>
+          <ul class="price-list">
+            <li><div><p class="row-title">Wrinkles</p><p class="row-sub">forehead, frown lines, crow's feet</p></div><p class="row-price">$120–$216</p></li>
+            <li><div><p class="row-title">Jaw slimming</p><p class="row-sub">masseter</p></div><p class="row-price">$300</p></li>
+            <li><div><p class="row-title">Slim shoulders before the wedding</p><p class="row-sub">trap tox, 100–200 units</p></div><p class="row-price">$600–$1,200</p></li>
+            <li><div><p class="row-title">Upper lip shape</p><p class="row-sub">lip flip</p></div><p class="row-price">$24add-on</p></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Rejuran.</h3>
+        <p class="price">$290 <small>/syringe (2cc)</small></p>
+        <p class="desc">Collagen-boosting skin rejuvenation.<br>Ideal for glow, texture, and elasticity improvements.</p>
+      </article>
+
+      <article class="card">
+        <h3>Ultherapy.</h3>
+        <p class="price">$990 <small>/300 shots</small></p>
+        <p class="desc">FDA-cleared ultrasound lifting.<br>Lifts and firms the lower face and jawline at our Koreatown clinic.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Why this price ===== -->
+  <section class="why">
+    <div class="why-split">
+    <div class="why-head">
+      <h2 class="title">How can we<br>offer this price?</h2>
+      <p class="why-sub">Same care. Less overhead. Passed on to you.</p>
+    </div>
+    <div class="reasons">
+      <details open>
+        <summary>
+          <img src="assets/icons/menu.svg" width="48" height="48" alt="">
+          <h3>A short menu, done well</h3>
+        </summary>
+        <p>We focus on a few treatments with proven results and do them thousands of times a year. No shelf of add-ons to learn, stock, or sell.</p>
+      </details>
+      <details>
+        <summary>
+          <img src="assets/icons/storefront.svg" width="48" height="48" alt="">
+          <h3>No storefront</h3>
+        </summary>
+        <p>Koreatown is on the 13th floor. Bayside shares a clinic. Our rent is about a third of a Manhattan medspa, and that difference goes into the price.</p>
+      </details>
+      <details>
+        <summary>
+          <img src="assets/icons/ad.svg" width="48" height="48" alt="">
+          <h3>Almost no ad budget</h3>
+        </summary>
+        <p>Most of our new clients come from people who already know us, often a friend or a parent of someone we've treated. That's worth more to us than any ad, so we spend very little on them.</p>
+      </details>
+      <details class="letter-fold">
+      <summary><img src="assets/icons/letter.svg" width="48" height="48" alt=""><h3 class="letter-lead">And the part that matters most to us...</h3><span class="peek" aria-hidden="true"><span></span></span></summary>
+    <div class="letter">
+      <div class="letter-glow"><img src="assets/img/letter-bg.png" alt=""></div>
+      <div class="letter-card">
+        <p class="key">We'd rather see you again than sell you more.</p>
+        <p class="strong">Aesthetic care isn't a one-time visit. It's something we do together, season after season.</p>
+        <p class="body">2 out of 3 clients come back within a year, and many of them feel more like familiar faces than appointments. Our nurses take no tips and no commission, so the only thing they'll ever recommend is what you actually need.</p>
+        <p class="sign">Warmly,<br>The SeoulSkin Team</p>
+      </div>
+    </div>
+    </details>
+    </div>
+    </div>
+
+  </section>
+
+  <!-- ===== Trust ===== -->
+  <section class="trust-car">
+    <div class="tc-head">
+      <div>
+        <h2>Built on Trust.</h2>
+        <p>We are nurses — trained, licensed, and obsessed with safety.</p>
+      </div>
+      <div class="tc-nav">
+        <button type="button" data-dir="-1" aria-label="Previous">←</button>
+        <button type="button" data-dir="1" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div class="tc-track" tabindex="0">
+      <article class="tc-card tc-person">
+        <img src="assets/img/jieun-baek.png" alt="Jieun Baek, Lead NP">
+        <div class="who">
+          <p class="eyebrow">Clinical Oversight</p>
+          <h3>Jieun Baek</h3>
+          <p class="who-role">Lead NP · DNP, FNP-BC</p>
+          <div class="who-bio">
+            <p>Johns Hopkins-trained Jieun Baek works with our Korean and U.S. MD faculty to evaluate every new treatment, refine the care protocols, and personally train each U.S.-licensed RN.</p>
+            <p>Her team-based supervision means every procedure follows the same clinical-grade safety checklist—from injection mapping to dose safety reviews—so you receive consistent care no matter which nurse treats you.</p>
+          </div>
+        </div>
+      </article>
+      <article class="tc-card">
+        <img src="assets/icons/licensed.svg" width="48" height="48" alt="">
+        <h3>Licensed<br>&amp; Verified</h3>
+        <p>All our nurses are U.S. licensed RNs who complete an aesthetic training program co-developed with Korean and U.S. MD faculty.</p>
+      </article>
+      <article class="tc-card">
+        <img src="assets/icons/legal.svg" width="48" height="48" alt="">
+        <h3>Legally &amp;<br>Medically Sound</h3>
+        <p>Our service model has been reviewed by healthcare attorneys and fully complies with state regulations.</p>
+      </article>
+      <article class="tc-card">
+        <img src="assets/icons/authentic.svg" width="48" height="48" alt="">
+        <h3>Authentic<br>Xeomin Only</h3>
+        <p>We exclusively use FDA-approved Xeomin from authorized distributors. Lot verification available upon request.</p>
+      </article>
+      <article class="tc-card">
+        <img src="assets/icons/safety.svg" width="48" height="48" alt="">
+        <h3>Safety First<br>Protocol</h3>
+        <p>We conduct thorough consultations, adhere to strict hygiene standards, and are HIPAA-compliant.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Real people ===== -->
+  <section class="people">
+    <div class="narrow">
+      <div class="section-head">
+        <h2>This is for real people.</h2>
+        <p>You don’t have to be an influencer to enjoy great skin.</p>
+      </div>
+    </div>
+    <div class="crowd-frame">
+      <img class="crowd-photo" src="assets/img/crowd-beige.webp" alt="A large crowd of people">
+      <div class="crowd-lens" aria-hidden="true"><img class="crowd-photo" src="assets/img/crowd.webp" alt=""></div>
+    </div>
+    <ul class="crowd-notes">
+      <li><h3>Moms at Home</h3><p>Can’t find a babysitter? We come to you.</p></li>
+      <li><h3>Busy Professionals</h3><p>Too tired or time-starved? Stay in and save time.</p></li>
+      <li><h3>First-Timers</h3><p>A comfortable, private setting for your first treatment.</p></li>
+      <li><h3>Soon-to-be Brides</h3><p>Cost efficiency for jawline or trapezius.</p></li>
+      <li><h3>Routine Botox Users</h3><p>Get consistency at a fair price.</p></li>
+      <li><h3>Korean Aesthetic Fans</h3><p>Value minimal, effective treatment.</p></li>
+    </ul>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq">
+    <div class="faq-head">
+      <h2>Frequently<br>asked questions.</h2>
+    </div>
+    <div class="faq-list">
+    <details open>
+      <summary>What are your hours, and how soon can I get in?</summary>
+      <p>Check the booking page for current hours and the earliest available appointment.</p>
+    </details>
+    <details>
+      <summary>How do I cancel or reschedule?</summary>
+      <p>Answer coming soon.</p>
+    </details>
+    <details>
+      <summary>Is this legal in New York?</summary>
+      <p>Answer coming soon.</p>
+    </details>
+    <details>
+      <summary>Are the products authentic?</summary>
+      <p>Answer coming soon.</p>
+    </details>
+    <details>
+      <summary>Where are you located?</summary>
+      <p>Answer coming soon.</p>
+    </details>
+    <details>
+      <summary>What treatments do you offer, and how much do they cost?</summary>
+      <p>Answer coming soon.</p>
+    </details>
+    <details>
+      <summary>How do I book?</summary>
+      <p>Answer coming soon.</p>
+    </details>
+    <details>
+      <summary>Will my address be shared with others?</summary>
+      <p>Answer coming soon.</p>
+    </details>
+    <details>
+      <summary>Can I bring my pet or service dog?</summary>
+      <p>Answer coming soon.</p>
+    </details>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta" id="book">
+    <h2>Ready for your glow up?</h2>
+    <p class="cta-sub">Booking is just a DM away. Let's find a time that works for you.</p>
+    <a class="btn btn-pink" href="#">Book Now</a>
+    <div class="newsletter">
+      <h3>Be the first to know</h3>
+      <p>Sign up for skin care tips<br>and updates on our studios and treatments.</p>
+      <form onsubmit="event.preventDefault()">
+        <input type="email" placeholder="Your email" aria-label="Your email" required>
+        <button type="submit">Join the list</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>@ 2026 SeoulSkin. All rights resevered.<br>Seoul Health Medical, P.C.<br>Support@Seoul.Skin</p>
+    <nav><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
