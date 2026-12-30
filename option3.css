@@ -562,3 +562,9 @@ footer { background: #0f1729; }
 /* 낮은 카드: 사진 아래쪽은 카드 밑선에서 잘림 */
 .train { height: 120px; padding-block: 0; padding-left: 36px; overflow: hidden; }
 .train .stack { align-self: flex-start; margin-top: 10px; }
+/* 히어로 3장: 좁은 화면에서 얼굴이 보이도록 가로 위치 지정 */
+@media (max-width: 1100px) {
+  .hero .hero-img.h-consult { object-position: 20% 0; }
+  .hero .hero-img.h-mirror { object-position: 56% 0; }
+  .hero .hero-img.h-concern { object-position: 76% 0; }
+}
