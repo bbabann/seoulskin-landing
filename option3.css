@@ -684,3 +684,13 @@ footer { background: #0f1729; }
   .top:has(.mnav.open) .logo, .top:has(.mnav.open) .book { transition: color .15s, background-color .15s; }
   .top:has(.mnav.open) .burger i { transition: background-color .15s, transform .35s cubic-bezier(.32,.72,0,1), opacity .2s; }
 }
+/* 휴대폰·터치 화면: 가격 카드를 눌러도 색이 바뀌지 않음 */
+@media (max-width: 800px), (hover: none) {
+  .menu-item { -webkit-tap-highlight-color: transparent; }
+  .menu-item:not(:first-child):hover { background: #F5F4F1; color: var(--ink); }
+  .menu-item:not(:first-child):hover h3, .menu-item:not(:first-child):hover .price { color: var(--wine); }
+  .menu-item:not(:first-child):hover li { border-color: var(--line); }
+  .menu-item:first-child:hover { background: var(--wine); color: var(--ivory); }
+  .menu-item:first-child:hover h3, .menu-item:first-child:hover .price { color: var(--ivory); }
+  .menu-item:first-child:hover li { border-color: rgba(236,235,231,.22); }
+}

@@ -196,3 +196,8 @@ section.page-cta { padding-block: 88px; background: var(--wine); color: var(--iv
 @media (max-width: 800px) { .nearmap a.gbtn { padding: 15px 20px !important; } .doc section.wide:first-child { padding-top: 0; margin-top: -4px; } }
 .nearmap a.gbtn::after { content: none !important; }
 @media (max-width: 800px) { .doc table td { vertical-align: middle; } }
+@media (max-width: 800px), (hover: none) {
+  .card { -webkit-tap-highlight-color: transparent; }
+  .card:hover, .card:active { background: #F5F4F1; color: var(--ink); }
+  .doc .card:hover h2 { color: var(--wine); }
+}
