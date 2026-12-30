@@ -661,3 +661,26 @@ footer { background: #0f1729; }
   .top:has(.mnav.open) .burger i { background: var(--wine); }
 }
 @media (max-width: 800px) { .top .mnav { top: calc(100% - 1px); box-shadow: 0 26px 30px -18px rgba(10,16,30,.35); } }
+/* 메뉴는 반투명하게 뜨지 않고, 불투명한 면이 위에서 아래로 펼쳐짐 */
+@media (max-width: 800px) {
+  .top .mnav { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path .28s ease, visibility 0s .28s; }
+  .top .mnav.open { clip-path: inset(0 0 -60px 0); transition: clip-path .32s cubic-bezier(.2,.7,.2,1); }
+  /* 상단 바 색: 열 때는 바로, 닫을 때는 메뉴가 다 접힌 뒤에 */
+  .top { transition: background-color 0s .28s; }
+  .top .logo, .top .book, .top .burger i { transition: color 0s .28s, background-color 0s .28s, transform .25s, opacity .2s; }
+  .top:has(.mnav.open), .top:has(.mnav.open) .logo, .top:has(.mnav.open) .book { transition: none; }
+  .top:has(.mnav.open) .burger i { transition: transform .25s, opacity .2s; }
+}
+/* 메뉴 움직임을 부드럽게: 면은 천천히 감속하며 펼쳐지고, 항목이 살짝 뒤따라 내려옴 */
+@media (max-width: 800px) {
+  .top .mnav { transition: clip-path .4s cubic-bezier(.4,0,.2,1), visibility 0s .4s; }
+  .top .mnav.open { transition: clip-path .55s cubic-bezier(.32,.72,0,1); }
+  .mnav > li { opacity: 0; transform: translateY(-10px); transition: opacity .2s ease, transform .3s ease; }
+  .mnav.open > li { opacity: 1; transform: none; transition: opacity .4s ease .1s, transform .55s cubic-bezier(.32,.72,0,1) .08s; }
+  .mnav.open > li + li { transition-delay: .17s, .15s; }
+  .top { transition: background-color .15s .3s; }
+  .top .logo, .top .book, .top .burger i { transition: color .15s .3s, background-color .15s .3s, transform .35s cubic-bezier(.32,.72,0,1), opacity .2s; }
+  .top:has(.mnav.open) { transition: background-color .15s; }
+  .top:has(.mnav.open) .logo, .top:has(.mnav.open) .book { transition: color .15s, background-color .15s; }
+  .top:has(.mnav.open) .burger i { transition: background-color .15s, transform .35s cubic-bezier(.32,.72,0,1), opacity .2s; }
+}
