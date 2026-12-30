@@ -652,3 +652,12 @@ footer { background: #0f1729; }
   .more[aria-expanded="true"] + .fold { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s ease; }
   .fold .price-list { margin-top: 8px; }
 }
+/* 메뉴가 열리면 상단 바도 베이지로 반전 */
+@media (max-width: 800px) {
+  .top { transition: background-color .2s; }
+  .top:has(.mnav.open) { background: #F5F4F1; }
+  .top:has(.mnav.open) .logo { color: var(--wine); }
+  .top:has(.mnav.open) .book { background: var(--wine); color: #fff; }
+  .top:has(.mnav.open) .burger i { background: var(--wine); }
+}
+@media (max-width: 800px) { .top .mnav { top: calc(100% - 1px); box-shadow: 0 26px 30px -18px rgba(10,16,30,.35); } }
