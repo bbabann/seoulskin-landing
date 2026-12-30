@@ -182,3 +182,16 @@ section.page-cta { padding-block: 88px; background: var(--wine); color: var(--iv
 .detail .doc h2.nudge { animation: h2-nudge .7s; }
 
 @media (max-width: 800px) { .doc h2, .detail .doc h2 { font-size: 30px; line-height: 1.25; font-weight: 500; } .doc .card h2 { font-size: 22px; } }
+
+/* 지도 버튼: 화살표 하나, 지도와 같은 폭 */
+.nearmap a.gbtn::after { content: none; }
+.nearmap a.gbtn { margin: 0; padding: 13px 20px; }
+.nearmap a.gbtn:hover { color: #fff; background: var(--wine); }
+@media (max-width: 800px) {
+  .nearmap a.gbtn { padding: 15px 20px; bottom: -56px; }
+  .nearmap { margin-bottom: 56px; }
+  .doc table a { display: inline-block; padding: 7px 0; }
+}
+.nearmap a.gbtn { margin: 0 !important; padding: 13px 20px !important; }
+@media (max-width: 800px) { .nearmap a.gbtn { padding: 15px 20px !important; } .doc section.wide:first-child { padding-top: 0; margin-top: -4px; } }
+.nearmap a.gbtn::after { content: none !important; }

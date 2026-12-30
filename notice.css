@@ -125,3 +125,4 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 /* 밑줄 링크 호버: 남색 배경 + 흰 글씨 (여백만큼 당겨서 글자 위치는 그대로) */
 .o3 a[href^="http"]:not([class]) { padding: 2px 4px; margin: -2px -4px; transition: background-color .2s, color .2s; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .o3 a[href^="http"]:not([class]):is(:hover, :focus-visible) { background: #17233D; color: #fff; text-decoration-color: transparent; }
+@media (max-width: 600px) { th { font-size: 12px !important; } }

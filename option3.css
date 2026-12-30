@@ -568,3 +568,41 @@ footer { background: #0f1729; }
   .hero .hero-img.h-mirror { object-position: 56% 0; }
   .hero .hero-img.h-concern { object-position: 76% 0; }
 }
+
+/* ===== 모바일 최적화 ===== */
+@media (max-width: 800px) {
+  /* 메뉴: Treatments도 보이게, 누르는 영역 키움 */
+  .top, .top > div { gap: 12px; }
+  .top { padding: 14px; }
+  .top div > a:not(.book) { display: block; font-size: 13px; }
+  .top .logo { font-size: 18px; padding: 8px 0; }
+  .drop > button { font-size: 13px; padding: 10px 0; }
+  .top div > a:not(.book) { padding: 10px 0; }
+  .drop > button::after { margin-left: 5px; }
+  /* 지점: 지도가 화면 위에 붙어 있고 카드를 누르면 바로 보임 */
+  .loc-grid { display: flex; flex-direction: column; }
+  .map-box { position: sticky; top: 0; z-index: 3; align-self: stretch; }
+  .area { font-size: 10px; letter-spacing: .08em; }
+  .area:first-of-type { margin-left: 14px; }
+  .loc-list li { flex: 0 0 auto; }
+  .loc-list a { padding: 8px 4px; margin: 6px -4px -6px; }
+  /* 교육 카드: 글자가 잘리지 않게 */
+  .train { height: auto; min-height: 112px; gap: 10px; padding: 0 14px 0 8px; }
+  .train .stack { flex-basis: 100px; margin-top: 12px; height: 100px; align-self: flex-end; }
+  .train .stack img { left: 18px; width: 62px; height: 110px; border-radius: 10px; }
+  .train .stack::after { left: 52px; top: 52px; }
+  .train > span:last-child { padding: 14px 0; }
+  .train strong { font-size: 16px; line-height: 1.35; }
+  .train em { font-size: 13px; }
+  footer a { display: inline-block; padding: 8px 0; }
+}
+@media (max-width: 360px) { .top { padding: 12px 10px; } .top, .top > div { gap: 9px; } .top .logo { font-size: 16px; } .top .book { padding: 8px 9px; } }
+@media (max-width: 800px) { .top { padding: 14px 12px; } .top, .top > div { gap: 10px; } .top .logo { font-size: 17px; } .top .book { padding: 8px 10px; } }
+@media (max-width: 360px) { .top { padding: 12px 8px; } .top, .top > div { gap: 8px; } .top .logo { font-size: 15px; } .top .book { padding: 8px 8px; } .top div > a:not(.book), .drop > button { font-size: 12px; } }
+@media (max-width: 340px) { .top, .top > div { gap: 6px; } .top .logo { font-size: 14px; letter-spacing: 0; } .top .book { padding: 7px 6px; font-size: 12px; } .top div > a:not(.book), .drop > button { font-size: 11.5px; } }
+/* 휴대폰의 상세 지도는 상자가 작으므로 이름표와 글자를 한 단계 줄임 */
+@media (max-width: 800px) {
+  .near-layer .tag { transform: scale(calc(var(--k, 1) * .66)); }
+  .near-layer .poi { font-size: calc(11px * var(--k, 1)); }
+  .near-layer .street { font-size: calc(10px * var(--k, 1)); }
+}
