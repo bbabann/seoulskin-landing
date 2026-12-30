@@ -201,3 +201,48 @@ section.page-cta { padding-block: 88px; background: var(--wine); color: var(--iv
   .card:hover, .card:active { background: #F5F4F1; color: var(--ink); }
   .doc .card:hover h2 { color: var(--wine); }
 }
+/* 휴대폰: 지점 지도를 가로로 넓게 */
+@media (max-width: 800px) { .nearmap .narrow-map { aspect-ratio: 390 / 270; width: 100%; } }
+/* 휴대폰: Treatments 첫 카드 위 여백 */
+@media (max-width: 800px) { .doc section.wide:first-child:has(.cards) { padding-top: 24px; margin-top: 0; } .cards { margin-top: 0; } }
+/* 가격 변경 안내 */
+.notice-doc { word-break: keep-all; overflow-wrap: break-word; }
+.notice-doc [data-sr] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.notice-doc article { width: min(760px, 100% - 40px); margin: 0 auto; padding-top: 48px; scroll-margin-top: 16px; }
+.notice-doc article ~ article { margin-top: 72px; border-top: 1px solid rgba(23,35,61,.16); padding-top: 64px; }
+.notice-doc article > h2 { margin-bottom: 8px; }
+.notice-doc .prices { margin-top: 32px; padding: 12px 24px 20px; background: var(--wine); color: var(--ivory); }
+.notice-doc table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums; }
+.notice-doc th, .notice-doc td { padding: 14px 8px; border-bottom: 1px solid rgba(236,235,231,.18); vertical-align: baseline; }
+.notice-doc thead th { font-size: 13px; font-weight: 500; }
+.notice-doc th:first-child { padding-left: 0; text-align: left; }
+.notice-doc tbody th { font-weight: 500; }
+.notice-doc td { font-size: 20px; font-weight: 300; }
+.notice-doc td:first-of-type { opacity: .55; }
+.notice-doc td:last-child { padding-right: 0; color: #d3b894; }
+.notice-doc .prices p { font-size: 13px; opacity: .7; }
+.page-head .to-ko { text-underline-offset: 5px; }
+@media (max-width: 600px) {
+  .notice-doc .prices { padding: 8px 16px 16px; }
+  .notice-doc th, .notice-doc td { padding: 12px 4px; font-size: 13px !important; }
+  .notice-doc td { font-size: 16px !important; }
+  .notice-doc th:first-child { padding-left: 0; } .notice-doc td:last-child { padding-right: 0; }
+}
+.notice-doc .prices table { margin-top: 0; background: transparent; }
+.notice-doc .prices th, .notice-doc .prices td { text-align: right; vertical-align: baseline; border-bottom-color: rgba(236,235,231,.18); white-space: nowrap; }
+.notice-doc .prices thead th { background: transparent; }
+.notice-doc .prices th:first-child { text-align: left; padding-left: 0; white-space: normal; }
+.notice-doc .prices th:last-child, .notice-doc .prices td:last-child { padding-right: 0; }
+@media (max-width: 600px) { .notice-doc .prices th, .notice-doc .prices td { padding: 12px 0 12px 8px; } .notice-doc .prices th:first-child { padding-left: 0; } .notice-doc .prices thead th { font-size: 11px !important; white-space: normal; } .notice-doc article { padding-top: 24px; } }
+
+/* 안내 페이지 FAQ: 홈의 FAQ와 같은 디자인 (.faq는 option3.css) */
+.doc.notice-doc > section.faq { width: auto; margin: 72px 0 0; padding: 0 max(20px, (100% - 1104px) / 2); border: 0; }
+.doc.notice-doc > section.faq .panel p { margin-top: 0; }
+.notice-doc section.faq + article { margin-top: 72px; border-top: 1px solid rgba(23,35,61,.16); padding-top: 64px; }
+@media (max-width: 900px) { .doc.notice-doc > section.faq { grid-template-columns: 1fr; gap: 24px; margin-top: 56px; } }
+/* 안내 FAQ: 제목 굵기·여백·간격을 홈 값 그대로 */
+.doc.notice-doc > section.faq h2 { font-size: clamp(30px, 3vw, 40px); font-weight: 300; line-height: 1.15; margin-bottom: 0; }
+.doc.notice-doc > section.faq { margin-top: 0; padding: 128px max(24px, (100% - var(--w)) / 2); gap: 48px; }
+@media (max-width: 900px) { .doc.notice-doc > section.faq { margin-top: 0; padding: 80px 24px; gap: 48px; } }
+@media (max-width: 600px) { .doc.notice-doc > section.faq h2 { font-size: 29px !important; } }
+.notice-doc section.faq + article { margin-top: 0; }
