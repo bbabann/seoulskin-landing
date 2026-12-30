@@ -803,3 +803,7 @@ footer { background: #0f1729; }
   .hero .hero-img.h-mirror { object-position: 62% 0; }
   .hero .hero-img.h-concern { object-position: 28% 0; }
 }
+/* 헤더 Book now 버튼 작게 */
+.top .book { padding: 7px 14px; }
+@media (max-width: 800px) { .top .book { padding: 6px 12px; font-size: 13px; } }
+@media (max-width: 340px) { .top .book { padding: 5px 9px; font-size: 12px; } }
