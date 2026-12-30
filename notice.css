@@ -126,3 +126,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .o3 a[href^="http"]:not([class]) { padding: 2px 4px; margin: -2px -4px; transition: background-color .2s, color .2s; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .o3 a[href^="http"]:not([class]):is(:hover, :focus-visible) { background: #17233D; color: #fff; text-decoration-color: transparent; }
 @media (max-width: 600px) { th { font-size: 12px !important; } }
+/* 휴대폰: 글자 1px 축소 */
+@media (max-width: 600px) {
+  .title h1, main article h2 { font-size: 33px !important; }
+  main article p { font-size: 18px !important; }
+  details summary h3 { font-size: 29px !important; }
+  details p { font-size: 15px !important; }
+  tbody td { font-size: 17px !important; }
+  thead th, tbody th { font-size: 11px !important; }
+  footer p, footer a, div.prices p { font-size: 13px !important; }
+}

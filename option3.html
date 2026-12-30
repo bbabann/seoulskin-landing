@@ -84,7 +84,7 @@
     <div class="trust-grid reveal">
        <figure class="person" tabindex="0">
         <img src="assets/img/jieun-baek.png" alt="Jieun Baek, Lead NP">
-        <figcaption><p class="eyebrow">Clinical Oversight</p><h3>Jieun Baek</h3><p class="role">Lead NP · DNP, FNP-BC</p><div class="who-bio"><div>
+        <figcaption><button type="button" class="who-btn" aria-expanded="false" aria-label="About Jieun Baek"></button><p class="eyebrow">Clinical Oversight</p><h3>Jieun Baek</h3><p class="role">Lead NP · DNP, FNP-BC</p><div class="who-bio"><div>
             <p>Johns Hopkins-trained Jieun Baek works with our Korean and U.S. MD faculty to evaluate every new treatment, refine the care protocols, and personally train each U.S.-licensed RN.</p>
             <p>Her team-based supervision means every procedure follows the same clinical-grade safety checklist—from injection mapping to dose safety reviews—so you receive consistent care no matter which nurse treats you.</p>
           </div></div></figcaption>
@@ -324,6 +324,13 @@
     b.setAttribute('aria-expanded', on);
     b.textContent = on ? 'Hide details' : 'See details';
   }));
+</script>
+<script>
+  // 휴대폰: 카드를 누르면 소개가 열리고 다시 누르면 닫힘
+  (() => {
+    const p = document.querySelector('.person'), b = p.querySelector('.who-btn');
+    p.addEventListener('click', () => b.setAttribute('aria-expanded', p.classList.toggle('open')));
+  })();
 </script>
 </body>
 </html>

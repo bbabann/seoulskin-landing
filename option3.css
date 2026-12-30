@@ -694,3 +694,72 @@ footer { background: #0f1729; }
   .menu-item:first-child:hover h3, .menu-item:first-child:hover .price { color: var(--ivory); }
   .menu-item:first-child:hover li { border-color: rgba(236,235,231,.22); }
 }
+/* 휴대폰 "How can we offer this price?": 항목 위아래 여백 통일, 번호와 제목 간격 좁힘 */
+@media (max-width: 800px) {
+  .story .acc > button, .story .acc:first-child > button { gap: 8px; padding: 20px 32px 20px 0; }
+  .story .num { flex: 0 0 18px; }
+  .story .acc h3 { font-size: 21px; line-height: 1.35; }
+  .story .letter-acc h3 { flex: 0 1 calc(100% - 26px); }
+  .story .letter-acc h3 em { font-size: 21px; }
+  .story .panel > div { padding-left: 26px; }
+  .story .letter-acc .panel > div { padding-left: 12px; }
+  .story .letter-acc:not(.open) .panel, .story .letter-acc:not(.open):hover .panel { margin-top: -16px; }
+}
+@media (max-width: 800px) { .story .acc .num { margin-bottom: 0; } }
+/* 휴대폰 Our locations: 차지하는 높이 줄이기 */
+@media (max-width: 800px) {
+  .locations > header { margin-bottom: 24px; }
+  .map-box { aspect-ratio: 16 / 10; }
+  .loc-list li { padding: 14px 20px; }
+  .loc-list strong { font-size: 19px; font-weight: 400; }
+  .loc-list span { margin-top: 2px; font-size: 13px; line-height: 1.5; }
+  .loc-list a { margin-top: 4px; }
+}
+/* 소개 카드 힌트 버튼: 휴대폰·터치 화면에서만 */
+.who-btn { display: none; }
+@media (max-width: 800px), (hover: none) {
+  .who-btn { display: flex; justify-content: center; align-items: center; position: absolute; right: 24px; bottom: 26px; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; cursor: pointer; }
+  .who-btn::before { content: ""; width: 9px; height: 9px; margin-top: 4px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; transform: rotate(45deg); transition: transform .35s, margin .35s; }
+  .person.open .who-btn::before { margin-top: -4px; transform: rotate(225deg); }
+  .person { -webkit-tap-highlight-color: transparent; }
+  .person:hover .who-bio, .person:focus .who-bio { grid-template-rows: 0fr; opacity: 0; }
+  .person.open .who-bio { grid-template-rows: 1fr; opacity: 1; }
+  .person:hover > img, .person:focus > img { transform: none; filter: grayscale(.9) contrast(1.05); }
+  .person.open > img { transform: scale(1.04); filter: grayscale(.15); }
+  .person figcaption .role { padding-right: 56px; }
+  .person.open .who-bio { padding-bottom: 56px; }
+}
+@media (max-width: 800px) { .person { transition: min-height .5s; } .person.open { min-height: 580px; } } @media (max-width: 340px) { .person.open { min-height: 660px; } }
+
+/* ===== 휴대폰: 리뷰 카드 줄이기, 제목·본문 글자 1px 축소 ===== */
+@media (max-width: 600px) {
+  /* 리뷰 */
+  .track li { flex-basis: 82%; padding: 20px 18px; }
+  .track .stars { font-size: 12px; }
+  .track blockquote { margin-top: 10px; font-size: 14px !important; line-height: 1.5 !important; }
+  .track cite { margin-top: 12px; font-size: 12px !important; }
+  .reviews .arrows button { width: 36px; height: 36px; }
+  .reviews > header { margin-bottom: 20px; }
+
+  /* 제목 */
+  .hero h1 { font-size: 24px !important; }
+  .head h2, .story header h2, .locations header h2, .trust > header h2, .reviews header h2, .people header h2, .page-cta h2 { font-size: 33px !important; }
+  .cta h2 { font-size: 31px !important; }
+  .faq h2, .price-grid h3, .doc h2, .detail .doc h2, .page-head h1 { font-size: 29px !important; }
+  .d-title h1 { font-size: 27px !important; }
+  .person h3, .promises h3, .newsletter h3 { font-size: 25px !important; }
+  .price-grid .price { font-size: 23px !important; }
+  .crowd-notes h3, .doc .card h2 { font-size: 21px !important; }
+  .story .acc h3, .story .letter-acc h3 em { font-size: 20px !important; }
+  .letter p.key, .doc h3, .doc .card span { font-size: 19px !important; }
+  .loc-list strong, .doc .areas h3 { font-size: 18px !important; }
+
+  /* 본문 */
+  .doc .lead-block p:not(.trust-line) { font-size: 18px !important; }
+  .faq .q { font-size: 16px !important; }
+  .head .sub, .story header p, .locations header p, .trust > header p, .reviews header p, .people header p, .cta-sub, .promises p, .crowd-notes p, .panel p, .letter p.strong, .letter p.body, .row-title, .doc p, .doc li, .doc dt, .doc dd, .page-head p, .page-cta p { font-size: 15px !important; }
+  .train strong { font-size: 15px !important; }
+  .hero .lead, .price-grid .desc, .who-bio p, .person .role, .letter p.sign, .newsletter p, .doc td, .doc td a, .doc .vnotes li, .doc .vline h4, .doc .card .price small, .doc .areas li p, .doc .nearmap a.gbtn, .doc li[class] p { font-size: 13px !important; }
+  .doc .lead-block p.trust-line, .doc .areas li p.units, .loc-list span, .loc-list a, .row-sub, .train em, footer p, footer nav a, .doc th { font-size: 12px !important; }
+  .doc .card .price, .price-block .price { font-size: 29px !important; }
+}
