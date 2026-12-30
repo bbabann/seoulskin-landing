@@ -10,7 +10,7 @@
 <body>
   <a class="notice" href="notice-option3.html">A note on our 2027 prices, and why some of them are changing&nbsp;<span aria-hidden="true">→</span></a>
   <div class="hero-wrap">
-  <nav class="top"><a class="logo" href="#">SeoulSkin</a><div><div class="drop"><button type="button" aria-expanded="false">Locations</button><ul><li><a href="location-koreatown.html">Koreatown</a></li><li><a href="location-bayside.html">Bayside</a></li><li><a href="location-brooklyn.html">Brooklyn</a></li></ul></div><a href="treatments.html">Treatments</a><a class="book" href="https://www.seoul.skin/booking/office" target="_blank" rel="noopener">Book now</a></div></nav>
+  <nav class="top"><a class="logo" href="#">SeoulSkin</a><div><div class="drop"><button type="button" aria-expanded="false">Locations</button><ul><li><a href="location-koreatown.html">Koreatown</a></li><li><a href="location-bayside.html">Bayside</a></li><li><a href="location-brooklyn.html">Brooklyn</a></li></ul></div><a href="treatments.html">Treatments</a><a class="book" href="https://www.seoul.skin/booking/office" target="_blank" rel="noopener">Book now</a><button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i><i></i></button></div><ul class="mnav" id="mnav"><li><p>Locations</p><ul><li><a href="location-koreatown.html">Koreatown</a></li><li><a href="location-bayside.html">Bayside</a></li><li><a href="location-brooklyn.html">Brooklyn</a></li></ul></li><li><a class="mnav-top" href="treatments.html">Treatments</a></li></ul></nav>
 
   <header class="hero">
     <div class="hero-shots">
@@ -34,12 +34,12 @@
       <h3>Xeomin.</h3>
       <p class="price">$6 <small>/unit</small></p>
       <p class="desc">FDA-approved wrinkle relaxer.<br>Perfect for forehead, frown, jaw, and trap treatments.</p>
-      <ul class="price-list">
+      <button type="button" class="more" aria-expanded="false" aria-controls="fold-home">See details</button><div class="fold" id="fold-home"><div><ul class="price-list">
             <li><div><p class="row-title">Wrinkles</p><p class="row-sub">forehead, frown lines, crow's feet</p></div><p class="row-price">$120–$216</p></li>
             <li><div><p class="row-title">Jaw slimming</p><p class="row-sub">masseter</p></div><p class="row-price">$300</p></li>
             <li><div><p class="row-title">Slim shoulders before the wedding</p><p class="row-sub">trap tox, 100–200 units</p></div><p class="row-price">$600–$1,200</p></li>
             <li><div><p class="row-title">Upper lip shape</p><p class="row-sub">lip flip</p></div><p class="row-price">$24 <small>add-on</small></p></li>
-          </ul>
+          </ul></div></div>
     </article>
       <article class="menu-item">
         <h3>Rejuran.</h3>
@@ -305,6 +305,25 @@
     const acc = e.currentTarget.closest('.letter-acc');
     if (!acc.classList.contains('open')) acc.querySelector('button').click();
   });
+</script>
+<script>
+  // 휴대폰 메뉴
+  (() => {
+    const b = document.querySelector('.burger'), m = document.getElementById('mnav');
+    const set = on => { b.setAttribute('aria-expanded', on); m.classList.toggle('open', on); };
+    b.addEventListener('click', () => set(!m.classList.contains('open')));
+    document.addEventListener('click', e => { if (!b.contains(e.target) && !m.contains(e.target)) set(false); });
+    m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  })();
+</script>
+<script>
+  // 휴대폰에서 부위별 가격 접기·펼치기
+  document.querySelectorAll('.more').forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', on);
+    b.textContent = on ? 'Hide details' : 'See details';
+  }));
 </script>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <body>
   <a class="notice" href="notice-option3.html">A note on our 2027 prices, and why some of them are changing&nbsp;<span aria-hidden="true">→</span></a>
   <div class="hero-wrap sub">
-  <nav class="top"><a class="logo" href="option3.html">SeoulSkin</a><div><div class="drop"><button type="button" aria-expanded="false">Locations</button><ul><li><a href="location-koreatown.html">Koreatown</a></li><li><a href="location-bayside.html">Bayside</a></li><li><a href="location-brooklyn.html">Brooklyn</a></li></ul></div><a href="treatments.html">Treatments</a><a class="book" href="https://www.seoul.skin/booking/office" target="_blank" rel="noopener">Book now</a></div></nav>
+  <nav class="top"><a class="logo" href="option3.html">SeoulSkin</a><div><div class="drop"><button type="button" aria-expanded="false">Locations</button><ul><li><a href="location-koreatown.html">Koreatown</a></li><li><a href="location-bayside.html">Bayside</a></li><li><a href="location-brooklyn.html">Brooklyn</a></li></ul></div><a href="treatments.html">Treatments</a><a class="book" href="https://www.seoul.skin/booking/office" target="_blank" rel="noopener">Book now</a><button type="button" class="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i><i></i></button></div><ul class="mnav" id="mnav"><li><p>Locations</p><ul><li><a href="location-koreatown.html">Koreatown</a></li><li><a href="location-bayside.html" aria-current="page">Bayside</a></li><li><a href="location-brooklyn.html">Brooklyn</a></li></ul></li><li><a class="mnav-top" href="treatments.html">Treatments</a></li></ul></nav>
   <header class="page-head"><div><p class="eyebrow">Bayside, NY</p><h1>SeoulSkin Bayside</h1><p>41-01 Bell Blvd, 2nd Floor, Bayside, NY 11361</p></div></header>
   </div>
   <main class="doc">
@@ -32,6 +32,17 @@
     b.addEventListener('click', () => open(!d.classList.contains('open')));
     document.addEventListener('click', e => { if (!d.contains(e.target)) open(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+  })();
+</script>
+<script>
+  // 휴대폰 메뉴
+  (() => {
+    const b = document.querySelector('.burger'), m = document.getElementById('mnav');
+    const set = on => { b.setAttribute('aria-expanded', on); m.classList.toggle('open', on); };
+    b.addEventListener('click', () => set(!m.classList.contains('open')));
+    document.addEventListener('click', e => { if (!b.contains(e.target) && !m.contains(e.target)) set(false); });
+    m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
   })();
 </script>
 </body>

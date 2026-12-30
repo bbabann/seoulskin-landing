@@ -195,3 +195,4 @@ section.page-cta { padding-block: 88px; background: var(--wine); color: var(--iv
 .nearmap a.gbtn { margin: 0 !important; padding: 13px 20px !important; }
 @media (max-width: 800px) { .nearmap a.gbtn { padding: 15px 20px !important; } .doc section.wide:first-child { padding-top: 0; margin-top: -4px; } }
 .nearmap a.gbtn::after { content: none !important; }
+@media (max-width: 800px) { .doc table td { vertical-align: middle; } }
