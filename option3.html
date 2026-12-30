@@ -271,7 +271,13 @@
   }
   items.forEach(li => {
     li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(li.dataset.loc); });
-    li.addEventListener('click', () => pick(li.dataset.loc));
+    // 선택된 카드를 다시 누르면 해제 (누르기 전 상태를 기억해 둠)
+    let was = null;
+    li.addEventListener('pointerdown', () => { was = li.classList.contains('on'); });
+    li.addEventListener('click', e => {
+      if (!e.target.closest('a')) pick((was ?? li.classList.contains('on')) ? null : li.dataset.loc);
+      was = null;
+    });
     li.addEventListener('focusin', () => pick(li.dataset.loc));
   });
   dots.forEach(d => d.addEventListener('pointerenter', () => pick(d.dataset.loc)));
@@ -330,6 +336,25 @@
   (() => {
     const p = document.querySelector('.person'), b = p.querySelector('.who-btn');
     p.addEventListener('click', () => b.setAttribute('aria-expanded', p.classList.toggle('open')));
+  })();
+</script>
+<script>
+  // 휴대폰: 뉴스레터 글자 중 나무·풀밭에 걸친 부분만 흰색으로
+  (() => {
+    const cta = document.querySelector('.cta');
+    const texts = cta.querySelectorAll('.newsletter h3, .newsletter p');
+    const cut = () => {
+      // 배경 그림에서 숲이 시작되는 높이 (그림 높이의 약 57%, 그림은 위아래 16px 더 큼)
+      const line = -16 + (cta.offsetHeight + 32) * .565;
+      texts.forEach(el => {
+        let y = 0;
+        for (let n = el; n && n !== cta; n = n.offsetParent) y += n.offsetTop;
+        el.style.setProperty('--cut', (line - y) + 'px');
+      });
+    };
+    const ro = new ResizeObserver(cut);
+    ro.observe(cta); ro.observe(cta.querySelector('.reveal'));
+    document.fonts.ready.then(cut);
   })();
 </script>
 </body>

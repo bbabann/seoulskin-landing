@@ -763,3 +763,43 @@ footer { background: #0f1729; }
   .doc .lead-block p.trust-line, .doc .areas li p.units, .loc-list span, .loc-list a, .row-sub, .train em, footer p, footer nav a, .doc th { font-size: 12px !important; }
   .doc .card .price, .price-block .price { font-size: 29px !important; }
 }
+@media (max-width: 800px) { .reviews .arrows { display: none; } }
+/* 휴대폰: 번호를 제목에 붙이고, 제목 첫 줄의 가운데에 맞춤 */
+@media (max-width: 800px) {
+  .story .acc > button, .story .acc:first-child > button { align-items: flex-start; gap: 6px; }
+  .story .acc .num { flex: 0 0 16px; margin: 0; text-align: center; line-height: 27px; }
+  .story .acc h3, .story .letter-acc h3 em { line-height: 27px; }
+  .story .letter-acc h3 { flex-basis: calc(100% - 22px); }
+  .story .panel > div { padding-left: 22px; }
+  .story .letter-acc .panel > div { padding-left: 12px; }
+}
+/* 휴대폰: 접힌 편지가 섹션 바닥에 닿게 */
+@media (max-width: 800px) {
+  .story:has(.letter-acc:not(.open)) { padding-bottom: 0; }
+  .story .letter-acc:not(.open) { border-bottom: 0; margin-bottom: 0; }
+}
+/* 접힌 엽서 위 여백 넓히기 */
+.story .letter-acc:not(.open) .panel, .story .letter-acc:not(.open):hover .panel { margin-top: 0; }
+@media (max-width: 800px) { .story .letter-acc:not(.open) .panel, .story .letter-acc:not(.open):hover .panel { margin-top: -2px; } }
+/* 휴대폰 Our locations: 제목과 지도가 함께 고정 */
+@media (max-width: 800px) {
+  .locations { --loc-head: 104px; --loc-map: calc((100vw - 48px) * .625); }
+  .locations > header { position: sticky; top: 0; z-index: 4; box-sizing: border-box; height: var(--loc-head); padding-top: 16px; margin-bottom: var(--loc-map); background: #F5F4F1; }
+  .locations > header p { margin-top: 6px; }
+  .locations .loc-grid { margin-top: calc(-1 * var(--loc-map)); }
+  .locations .map-box { top: var(--loc-head); }
+}
+@media (max-width: 340px) { .locations { --loc-head: 128px; } }
+@media (max-width: 800px) { .trust .train { padding-left: 32px; padding-right: 20px; } }
+/* 휴대폰: 배경이 어두워지는 높이부터 글자를 흰색으로 */
+@media (max-width: 800px) {
+  .cta:hover .cta-bg { scale: none; }
+  .cta .newsletter h3, .cta .newsletter p { background: linear-gradient(var(--wine) var(--cut, 100%), #fff var(--cut, 100%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+/* 휴대폰 히어로: 두 사람이 함께 보이도록 사진 높이를 줄이고 중심을 맞춤 */
+@media (max-width: 600px) {
+  .hero-shots { top: 40px; height: min(92vw, 68%); -webkit-mask-image: linear-gradient(transparent, #000 40px, #000 74%, transparent); mask-image: linear-gradient(transparent, #000 40px, #000 74%, transparent); }
+  .hero .hero-img.h-consult { object-position: 85% 0; }
+  .hero .hero-img.h-mirror { object-position: 62% 0; }
+  .hero .hero-img.h-concern { object-position: 28% 0; }
+}
